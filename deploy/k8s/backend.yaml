@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logs-monitoring-backend
+  labels:
+    app: logs-monitoring-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logs-monitoring-backend
+  template:
+    metadata:
+      labels:
+        app: logs-monitoring-backend
+    spec:
+      containers:
+        - name: backend
+          image: logs-monitoring-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: logs-monitoring-secrets
+                  key: DATABASE_URL
+            - name: PROMETHEUS_URL
+              value: http://prometheus.monitoring.svc.cluster.local:9090
+            - name: LOKI_URL
+              value: http://loki.monitoring.svc.cluster.local:3100
+            - name: CORS_ORIGINS
+              value: https://your-frontend.example.com
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: logs-monitoring-backend
+  labels:
+    app: logs-monitoring-backend
+spec:
+  selector:
+    app: logs-monitoring-backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+

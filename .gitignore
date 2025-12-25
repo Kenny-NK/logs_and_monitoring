@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.*
+
+# Keys (do not commit)
+*.pub
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+node_modules/
+dist/
+.vite/
+
+.idea/
+.vscode/
